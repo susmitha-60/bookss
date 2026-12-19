@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book World - Your Universe of Knowledge</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263247;
+}
+
+header {
+    background: #172c50;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #d9e6ff;
+}
+
+nav {
+    background: #244c82;
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(120deg,#dceaff,#f7eaff);
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+input, select, textarea {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    margin: 7px 0;
+}
+
+button {
+    background: #2457a6;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button:hover {
+    background: #142e5d;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.section-title {
+    text-align: center;
+    margin: 25px 0;
+    color: #17345f;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 12px;
+}
+
+.category {
+    background: white;
+    text-align: center;
+    padding: 20px 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.category:hover {
+    background: #dceaff;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.book-card {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+    text-align: center;
+}
+
+.book-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: #f4f4f4;
+    border-radius: 8px;
+}
+
+.book-card h3 {
+    margin: 10px 0;
+    color: #17345f;
+}
+
+.book-card p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+.price {
+    color: #13804b;
+    font-weight: bold;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin: 25px 0;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.form-grid {
+    max-width: 650px;
+    margin: auto;
+}
+
+footer {
+    background: #172c50;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.small {
+    font-size: 12px;
+    color: #666;
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    color: green;
+    font-weight: bold;
+    margin: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 BOOK WORLD 🌍</h1>
+    <p>Your Universe of Knowledge</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#books">Books</a>
+    <a href="#upload">Upload</a>
+    <a href="#exchange">Exchange</a>
+    <a href="#favourites">Favourites</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to Book World!</h2>
+    <p>Read Books, Listen to Stories and Share Knowledge.</p>
+
+    <input id="search" type="text"
+    placeholder="🔍 Search books or authors..."
+    oninput="displayBooks()">
+
+    <button onclick="displayBooks()">Explore Books</button>
+</section>
+
+<div class="container">
+
+<!-- CATEGORIES -->
+<section id="categories">
+    <h2 class="section-title">📚 Book Categories</h2>
+
+    <div class="categories">
+        <div class="category" onclick="filterBooks('All')">📚 All Books</div>
+        <div class="category" onclick="filterBooks('Story')">📖 Story Books</div>
+        <div class="category" onclick="filterBooks('Science')">🔬 Science</div>
+        <div class="category" onclick="filterBooks('History')">🏛️ History</div>
+        <div class="category" onclick="filterBooks('Novel')">📕 Novels</div>
+        <div class="category" onclick="filterBooks('Educational')">🎓 Educational</div>
+        <div class="category" onclick="filterBooks('Telugu')">🌺 Telugu Books</div>
+        <div class="category" onclick="filterBooks('English')">🇬🇧 English Books</div>
+        <div class="category" onclick="filterBooks('Kids')">🧸 Kids Books</div>
+    </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+    <h2 class="section-title">📖 Explore Our Books</h2>
+
+    <select id="sort" onchange="displayBooks()">
+        <option value="">Sort Books</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+    </select>
+
+    <div class="book-grid" id="bookList"></div>
+</section>
+
+<!-- UPLOAD -->
+<section id="upload" class="panel">
+    <h2 class="section-title">📤 Upload Your Book</h2>
+
+    <div class="form-grid">
+        <form id="uploadForm">
+
+            <label>Book Name</label>
+            <input id="bookName" required placeholder="Enter book name">
+
+            <label>Author Name</label>
+            <input id="author" required placeholder="Enter author name">
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="Story">Story</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Novel">Novel</option>
+                <option value="Educational">Educational</option>
+                <option value="Telugu">Telugu</option>
+                <option value="English">English</option>
+                <option value="Kids">Kids</option>
+            </select>
+
+            <label>Book Description</label>
+            <textarea id="description" required
+            placeholder="Write about your book"></textarea>
+
+            <label>Price (₹)</label>
+            <input id="price" type="number" min="0" required>
+
+            <label>Seller WhatsApp Number (with country code)</label>
+            <input id="phone" type="tel" required
+            placeholder="Example: 919876543210">
+
+            <label>Upload Book Cover Image</label>
+            <input id="cover" type="file"
+            accept="image/*" required>
+
+            <label>Book Type</label>
+            <select id="bookType">
+                <option value="For Sale">For Sale</option>
+                <option value="For Exchange">For Exchange</option>
+                <option value="Free">Free</option>
+            </select>
+
+            <button type="submit">Upload Book</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+</section>
+
+<!-- EXCHANGE -->
+<section id="exchange" class="panel">
+    <h2 class="section-title">🔄 Book Exchange</h2>
+
+    <p style="text-align:center">
+        Have old books? Upload them and exchange them
+        with other readers!
+    </p>
+
+    <div style="text-align:center">
+        <button onclick="filterBooks('Exchange')">
+            View Exchange Books
+        </button>
+        <button onclick="filterBooks('All')">
+            View All Books
+        </button>
+    </div>
+</section>
+
+<!-- FAVOURITES -->
+<section id="favourites" class="panel">
+    <h2 class="section-title">❤️ My Favourite Books</h2>
+    <div class="book-grid" id="favouriteList"></div>
+</section>
+
+<!-- DAILY BOOK -->
+<section class="panel">
+    <h2 class="section-title">⭐ Daily Book Recommendation</h2>
+    <div id="dailyBook" style="text-align:center"></div>
+    <div style="text-align:center">
+        <button onclick="showDailyBook()">Show Another Book</button>
+    </div>
+</section>
+
+<!-- READING PROGRESS -->
+<section class="panel">
+    <h2 class="section-title">📊 Reading Progress</h2>
+
+    <label>Enter Book Name</label>
+    <input id="progressName" placeholder="Book name">
+
+    <label>Pages Completed</label>
+    <input id="completed" type="number" min="0">
+
+    <label>Total Pages</label>
+    <input id="total" type="number" min="1">
+
+    <button onclick="saveProgress()">Save Progress</button>
+
+    <p id="progressResult"></p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="panel">
+    <h2 class="section-title">🧠 Reading Quiz</h2>
+
+    <p><b>1. Who wrote Wings of Fire?</b></p>
+
+    <label>
+        <input type="radio" name="q1" value="wrong">
+        R.K. Narayan
+    </label>
+
+    <label>
+        <input type="radio" name="q1" value="correct">
+        A.P.J. Abdul Kalam
+    </label>
+
+    <label>
+        <input type="radio" name="q1" value="wrong">
+        William Shakespeare
+    </label>
+
+    <br><br>
+
+    <p><b>2. Which book is about a magical school?</b></p>
+
+    <label>
+        <input type="radio" name="q2" value="correct">
+        Harry Potter
+    </label>
+
+    <label>
+        <input type="radio" name="q2" value="wrong">
+        The Alchemist
+    </label>
+
+    <label>
+        <input type="radio" name="q2" value="wrong">
+        Wings of Fire
+    </label>
+
+    <br><br>
+
+    <button onclick="checkQuiz()">Submit Quiz</button>
+    <p id="quizResult"></p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="panel">
+    <h2 class="section-title">📞 Contact Book World</h2>
+
+    <p style="text-align:center">
+        Have questions or need help?
+    </p>
+
+    <input id="userName" placeholder="Your Name">
+    <input id="userEmail" type="email" placeholder="Your Email">
+    <textarea id="userMessage" placeholder="Your Message"></textarea>
+
+    <div style="text-align:center">
+        <button onclick="sendMessage()">Send Message</button>
+    </div>
+
+    <p id="contactResult"></p>
+</section>
+
+</div>
+
+<footer>
+    <h2>📚 BOOK WORLD</h2>
+    <p>Read More. Learn More. Share More.</p>
+    <p>© 2026 Book World. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// BOOK DATABASE
+let books = [
+{
+name:"The Alchemist",
+author:"Paulo Coelho",
+category:"Story",
+description:"An inspiring story about dreams and finding your purpose.",
+price:150,
+image:"https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"Harry Potter",
+author:"J.K. Rowling",
+category:"Novel",
+description:"A magical adventure about friendship and courage.",
+price:250,
+image:"https://covers.openlibrary.org/b/isbn/9780590353427-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"Wings of Fire",
+author:"A.P.J. Abdul Kalam",
+category:"Educational",
+description:"An inspirational autobiography about achievement.",
+price:200,
+image:"https://covers.openlibrary.org/b/isbn/9788173711466-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"A Brief History of Time",
+author:"Stephen Hawking",
+category:"Science",
+description:"Explore the universe, time and space.",
+price:300,
+image:"https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"The Discovery of India",
+author:"Jawaharlal Nehru",
+category:"History",
+description:"Learn about India's history and culture.",
+price:280,
+image:"https://covers.openlibrary.org/b/isbn/9780143031031-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"Panchatantra Stories",
+author:"Traditional",
+category:"Kids",
+description:"Interesting moral stories for children.",
+price:100,
+image:"https://covers.openlibrary.org/b/isbn/9780143332498-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"The Jungle Book",
+author:"Rudyard Kipling",
+category:"Story",
+description:"An adventure in the jungle.",
+price:120,
+image:"https://covers.openlibrary.org/b/isbn/9780141325293-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"The Selfish Gene",
+author:"Richard Dawkins",
+category:"Science",
+description:"An introduction to evolutionary biology.",
+price:350,
+image:"https://covers.openlibrary.org/b/isbn/9780199291151-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"Malgudi Days",
+author:"R.K. Narayan",
+category:"Novel",
+description:"Beautiful stories about everyday life in India.",
+price:180,
+image:"https://covers.openlibrary.org/b/isbn/9788185986173-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"Amar Chitra Katha",
+author:"Various Authors",
+category:"History",
+description:"Indian historical stories through illustrations.",
+price:90,
+image:"https://covers.openlibrary.org/b/isbn/9788189999590-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"Telugu Kathalu",
+author:"Traditional",
+category:"Telugu",
+description:"Enjoy traditional Telugu stories.",
+price:100,
+image:"https://covers.openlibrary.org/b/isbn/9780143332498-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+},
+{
+name:"English Grammar",
+author:"Wren and Martin",
+category:"English",
+description:"Improve your English grammar and writing skills.",
+price:220,
+image:"https://covers.openlibrary.org/b/isbn/9788121900094-L.jpg",
+phone:"919876543210",
+type:"For Sale"
+}
+];
+
+// LOAD UPLOADED BOOKS
+try {
+    const savedBooks = JSON.parse(localStorage.getItem("uploadedBooks") || "[]");
+    books = [...books, ...savedBooks];
+} catch(e) {
+    console.log("Could not load uploaded books");
+}
+
+let currentCategory = "All";
+
+function displayBooks() {
+
+    let search = document.getElementById("search").value.toLowerCase();
+
+    let result = books.filter(book => {
+
+        let matchesSearch =
+            book.name.toLowerCase().includes(search) ||
+            book.author.toLowerCase().includes(search);
+
+        let matchesCategory =
+            currentCategory === "All" ||
+            (currentCategory === "Exchange" && book.type === "For Exchange") ||
+            book.category === currentCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    let sort = document.getElementById("sort").value;
+
+    if(sort === "low") result.sort((a,b)=>a.price-b.price);
+    if(sort === "high") result.sort((a,b)=>b.price-a.price);
+    if(sort === "name") result.sort((a,b)=>a.name.localeCompare(b.name));
+
+    let html = "";
+
+    result.forEach((book,index)=> {
+
+        html += `
+        <div class="book-card">
+
+            <img src="${book.image}"
+            alt="${book.name}"
+            onerror="this.src='https://placehold.co/200x260?text=Book+Cover'">
+
+            <h3>${book.name}</h3>
+
+            <p><b>Author:</b> ${book.author}</p>
+
+            <p>${book.description}</p>
+
+            <p class="price">₹${book.price}</p>
+
+            <p>${book.type}</p>
+
+            <button onclick="speakBook(${index})">
+                🔊 Listen
+            </button>
+
+            <button onclick="addFavourite(${index})">
+                ❤️ Favourite
+            </button>
+
+            <button onclick="contactSeller(${index})">
+                📞 Contact Seller
+            </button>
+
+            <button onclick="buyBook(${index})">
+                🛒 Purchase / Exchange
+            </button>
+
+        </div>`;
+    });
+
+    document.getElementById("bookList").innerHTML =
+        html || "<p>No books found.</p>";
+
+    displayFavourites();
+}
+
+function filterBooks(category) {
+    currentCategory = category;
+    document.getElementById("search").value = "";
+    displayBooks();
+    document.getElementById("books").scrollIntoView();
+}
+
+// AUDIO DESCRIPTION
+function speakBook(index) {
+
+    if(!("speechSynthesis" in window)) {
+        alert("Audio is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    let book = books[index];
+
+    let text = book.name + ". By " + book.author +
+    ". " + book.description;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = book.category === "Telugu" ? "te-IN" : "en-IN";
+
+    speechSynthesis.speak(speech);
+}
+
+// FAVOURITES
+let favourites = JSON.parse(
+    localStorage.getItem("favourites") || "[]"
+);
+
+function addFavourite(index) {
+
+    let book = books[index];
+
+    if(!favourites.some(b=>b.name===book.name)) {
+        favourites.push(book);
+        localStorage.setItem("favourites",JSON.stringify(favourites));
+        alert("Added to favourites!");
+    } else {
+        alert("Already in favourites!");
+    }
+
+    displayFavourites();
+}
+
+function displayFavourites() {
+
+    let html = "";
+
+    favourites.forEach((book,index)=> {
+
+        html += `
+        <div class="book-card">
+            <img src="${book.image}" alt="${book.name}">
+            <h3>${book.name}</h3>
+            <button onclick="removeFavourite(${index})">
+                Remove
+            </button>
+        </div>`;
+    });
+
+    document.getElementById("favouriteList").innerHTML =
+        html || "<p>No favourite books yet.</p>";
+}
+
+function removeFavourite(index) {
+    favourites.splice(index,1);
+    localStorage.setItem("favourites",JSON.stringify(favourites));
+    displayFavourites();
+}
+
+// CONTACT SELLER
+function contactSeller(index) {
+
+    let book = books[index];
+
+    if(!book.phone) {
+        alert("Seller contact information is unavailable.");
+        return;
+    }
+
+    let message = encodeURIComponent(
+        "Hello! I am interested in " + book.name +
+        ". Is this book available?"
+    );
+
+    window.open(
+        "https://wa.me/" + book.phone + "?text=" + message,
+        "_blank"
+    );
+}
+
+// PURCHASE / EXCHANGE
+function buyBook(index) {
+
+    let book = books[index];
+
+    let message = encodeURIComponent(
+        "Hello! I want to " +
+        (book.type === "For Exchange" ? "exchange" : "purchase") +
+        " the book: " + book.name +
+        ". Please share the details."
+    );
+
+    if(!book.phone) {
+        alert("Seller contact is unavailable.");
+        return;
+    }
+
+    window.open(
+        "https://wa.me/" + book.phone + "?text=" + message,
+        "_blank"
+    );
+}
+
+// UPLOAD BOOK
+document.getElementById("uploadForm").addEventListener(
+"submit",function(e) {
+
+    e.preventDefault();
+
+    let file = document.getElementById("cover").files[0];
+
+    if(!file) {
+        alert("Please select a book cover.");
+        return;
+    }
+
+    if(file.size > 1024*1024) {
+        alert("Please upload an image smaller than 1 MB.");
+        return;
+    }
+
+    let phone = document.getElementById("phone").value.replace(/\D/g,"");
+
+    if(phone.length < 10 || phone.length > 15) {
+        alert("Please enter a valid phone number with country code.");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function() {
+
+        let newBook = {
+            name:document.getElementById("bookName").value,
+            author:document.getElementById("author").value,
+            category:document.getElementById("category").value,
+            description:document.getElementById("description").value,
+            price:Number(document.getElementById("price").value),
+            phone:phone,
+            image:reader.result,
+            type:document.getElementById("bookType").value
+        };
+
+        try {
+            let saved = JSON.parse(
+                localStorage.getItem("uploadedBooks") || "[]"
+            );
+
+            saved.push(newBook);
+
+            localStorage.setItem("uploadedBooks",JSON.stringify(saved));
+
+            books.push(newBook);
+
+            document.getElementById("message").innerText =
+                "Book uploaded successfully!";
+
+            document.getElementById("uploadForm").reset();
+
+            displayBooks();
+
+        } catch(error) {
+            alert("Browser storage is full. Try a smaller image.");
+        }
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// DAILY BOOK
+function showDailyBook() {
+
+    let book = books[Math.floor(Math.random()*books.length)];
+
+    document.getElementById("dailyBook").innerHTML = `
+        <h3>${book.name}</h3>
+        <p>Author: ${book.author}</p>
+        <p>${book.description}</p>
+        <p class="price">₹${book.price}</p>
+    `;
+}
+
+// READING PROGRESS
+function saveProgress() {
+
+    let name = document.getElementById("progressName").value;
+    let completed = Number(document.getElementById("completed").value);
+    let total = Number(document.getElementById("total").value);
+
+    if(!name || total<=0 || completed<0 || completed>total) {
+        alert("Please enter valid reading progress.");
+        return;
+    }
+
+    let percent = Math.round(completed/total*100);
+
+    document.getElementById("progressResult").innerText =
+        name + ": " + percent + "% completed!";
+}
+
+// QUIZ
+function checkQuiz() {
+
+    let score = 0;
+
+    let q1 = document.querySelector('input[name="q1"]:checked');
+    let q2 = document.querySelector('input[name="q2"]:checked');
+
+    if(!q1 || !q2) {
+        alert("Please answer all questions.");
+        return;
+    }
+
+    if(q1.value==="correct") score++;
+    if(q2.value==="correct") score++;
+
+    document.getElementById("quizResult").innerText =
+        "Your score: " + score + "/2";
+}
+
+// CONTACT MESSAGE
+function sendMessage() {
+
+    let name = document.getElementById("userName").value;
+    let email = document.getElementById("userEmail").value;
+    let message = document.getElementById("userMessage").value;
+
+    if(!name || !email || !message) {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    let subject = encodeURIComponent("Book World Enquiry");
+    let body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nMessage: " + message
+    );
+
+    window.location.href =
+        "mailto:YOUR_EMAIL@example.com?subject=" +
+        subject + "&body=" + body;
+}
+
+// INITIAL DISPLAY
+displayBooks();
+showDailyBook();
+
+</script>
+
+</body>
+</html>
